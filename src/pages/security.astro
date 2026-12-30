@@ -1,0 +1,71 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+---
+
+<SiteLayout
+	title="Security — Rockets Are Nostalgic"
+	description="Responsible vulnerability disclosure, credential custody boundaries, and release verification posture for Rockets Are Nostalgic software."
+>
+	<section class="ran-section">
+		<div class="ran-container ran-measure">
+			<p class="ran-kicker">Security Policy</p>
+			<h1 class="ran-display">Responsible Disclosure &amp; Custody Posture</h1>
+			<p class="ran-lede">
+				Security reports for RAN Booster, Series 0200 WordPress plugins, and shared
+				infrastructure packages are handled privately through GitHub Security Advisories.
+			</p>
+
+			<div class="ran-callout">
+				<h2>Report a vulnerability privately</h2>
+				<p>
+					Do not open public GitHub issues, pull requests, or forum threads for suspected
+					security vulnerabilities. Open a private security advisory on the affected
+					repository under the{' '}
+					<a href="https://github.com/RocketsAreNostalgic">
+						RocketsAreNostalgic GitHub organization
+					</a>{' '}
+					using the repository&apos;s <strong>Security &rarr; Advisories</strong> tab, or
+					review the repository&apos;s <code>SECURITY.md</code> file.
+				</p>
+			</div>
+		</div>
+	</section>
+
+	<section class="ran-section" aria-labelledby="custody-heading">
+		<div class="ran-container ran-measure">
+			<p class="ran-kicker">Architecture Boundary</p>
+			<h2 class="ran-section-title" id="custody-heading">
+				Direct-connection credential custody
+			</h2>
+			<p>
+				RAN Booster connects directly from your WordPress installation to your configured
+				Git provider. Personal access tokens, repository tokens, and webhook signing secrets
+				are stored and managed locally on your site—never routed through a Rockets Are
+				Nostalgic relay or third-party cloud broker.
+			</p>
+			<p>
+				When sharing diagnostic context for any non-security support issue, strip all
+				authorization headers, tokens, webhook secrets, and raw environment dumps before
+				posting.
+			</p>
+		</div>
+	</section>
+
+	<section class="ran-section" aria-labelledby="verification-heading">
+		<div class="ran-container ran-measure">
+			<p class="ran-kicker">Supply Chain</p>
+			<h2 class="ran-section-title" id="verification-heading">
+				Release archive verification
+			</h2>
+			<p>
+				Published release artifacts are built in CI from tagged commits and accompanied by
+				cryptographic checksums so site operators and automated updaters can verify package
+				integrity before WordPress Core performs installation.
+			</p>
+			<p>
+				Release announcements are syndicated via the static{' '}
+				<a href="/releases.xml">Releases RSS feed</a>.
+			</p>
+		</div>
+	</section>
+</SiteLayout>

@@ -1,0 +1,85 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+
+const triageChannels = [
+	{
+		topic: 'Bug Reports',
+		channel: 'Owning repository GitHub Issues',
+		guidance:
+			'Include WordPress version, PHP version, plugin version, and reproduction steps. Never paste access tokens, webhook secrets, authorization headers, or raw logs.',
+	},
+	{
+		topic: 'Usage Questions',
+		channel: 'GitHub Discussions & WordPress.org Support Forums (once live)',
+		guidance:
+			'Check the repository README first, then post in the owning repository Discussions or the plugin’s WordPress.org support forum after directory publication.',
+	},
+	{
+		topic: 'Security Vulnerabilities',
+		channel: 'GitHub Private Security Advisories',
+		guidance:
+			'Follow the private disclosure process on the Security page. Never post vulnerability details in public issues.',
+	},
+	{
+		topic: 'Contributions',
+		channel: 'Repository Pull Requests (CONTRIBUTING.md)',
+		guidance:
+			'Read the repository’s CONTRIBUTING.md before opening a pull request and run all local quality checks first.',
+	},
+] as const;
+---
+
+<SiteLayout
+	title="Support — Rockets Are Nostalgic"
+	description="Solo-maintainer support triage channels and boundaries for Rockets Are Nostalgic WordPress plugins and libraries."
+>
+	<section class="ran-section">
+		<div class="ran-container ran-measure">
+			<p class="ran-kicker">Support &amp; Triage</p>
+			<h1 class="ran-display">Where to Report Issues &amp; Ask Questions</h1>
+			<p class="ran-lede">
+				Rockets Are Nostalgic is an independent, solo-maintained studio. Community support
+				is provided on a best-effort basis without guaranteed response-time SLAs.
+			</p>
+		</div>
+
+		<div class="ran-container" style="margin-top: 1.5rem;">
+			<div class="ran-table-wrap">
+				<table class="ran-table">
+					<thead>
+						<tr>
+							<th scope="col">Request Type</th>
+							<th scope="col">Channel</th>
+							<th scope="col">Guidance</th>
+						</tr>
+					</thead>
+					<tbody>
+						{triageChannels.map((row) => (
+							<tr>
+								<th scope="row">{row.topic}</th>
+								<td>{row.channel}</td>
+								<td>{row.guidance}</td>
+							</tr>
+						))}
+					</tbody>
+				</table>
+			</div>
+		</div>
+	</section>
+
+	<section class="ran-section" aria-labelledby="boundaries-heading">
+		<div class="ran-container ran-measure">
+			<p class="ran-kicker">Maintainer Boundaries</p>
+			<h2 class="ran-section-title" id="boundaries-heading">
+				Helpful reports move faster
+			</h2>
+			<p>
+				Clear reproduction steps on a clean WordPress install make issues much faster to
+				verify and fix. Browse public repositories and READMEs under{' '}
+				<a href="https://github.com/RocketsAreNostalgic">github.com/RocketsAreNostalgic</a>{' '}
+				or review the <a href="/security/">security disclosure policy</a> if a report is
+				sensitive.
+			</p>
+		</div>
+	</section>
+</SiteLayout>

@@ -1,0 +1,167 @@
+---
+import { FLAGSHIP_BOOSTER, SERIES_0200_PLUGINS } from '../data/catalogue';
+import SiteLayout from '../layouts/SiteLayout.astro';
+
+const boosterSpecs = [
+	{
+		parameter: 'Connection Path',
+		spec: 'Direct WordPress-to-Git architecture with no external relay service.',
+	},
+	{
+		parameter: 'Credential Custody',
+		spec: 'Tokens and signing secrets remain local to your WordPress site.',
+	},
+	{
+		parameter: 'Installer Authority',
+		spec: 'WordPress Core Upgrader executes every plugin and theme install.',
+	},
+	{
+		parameter: 'License & Volume',
+		spec: `GPLv2+ open source · Volume ${FLAGSHIP_BOOSTER.volume} (${FLAGSHIP_BOOSTER.status}).`,
+	},
+] as const;
+
+const principles = [
+	{
+		title: 'Direct Connection',
+		detail: 'Your WordPress site speaks straight to the Git host you already use. No SaaS proxy, no hosted deploy queue, and no third-party relay.',
+	},
+	{
+		title: 'WordPress-Native Admin UI',
+		detail: 'Built to read and operate like part of WordPress Core using semantic HTML, keyboard navigation, and accessible contrast.',
+	},
+	{
+		title: 'GPLv2+ Open Source',
+		detail: 'Public repositories, pinned release artifacts, and transparent issue tracking across every shipped plugin and shared library.',
+	},
+	{
+		title: 'Zero Tracking',
+		detail: 'No third-party analytics scripts, no advertising beacons, no external font CDNs, and no covert phone-home telemetry.',
+	},
+] as const;
+---
+
+<SiteLayout
+	title="Rockets Are Nostalgic — Direct-from-Git WordPress Engineering"
+	description="Independent WordPress engineering studio building RAN Booster for direct-from-Git deployments and focused open-source WordPress plugins."
+>
+	<section class="ran-section" id="booster" aria-labelledby="booster-heading">
+		<div class="ran-container">
+			<div class="ran-hero-plate" data-ran-volume={FLAGSHIP_BOOSTER.volume}>
+				<div class="ran-hero-stock">
+					<div>
+						<p class="ran-kicker">Series 0100 · Flagship</p>
+						<h1 class="ran-display" id="booster-heading">
+							Deploy WordPress plugins and themes directly from Git.
+						</h1>
+						<p class="ran-lede">
+							<strong>NO MIDDLEMAN · NO RELAY.</strong> {FLAGSHIP_BOOSTER.summary}
+						</p>
+					</div>
+
+					<div class="ran-actions">
+						<a class="ran-btn ran-btn--primary" href={FLAGSHIP_BOOSTER.repoUrl}>
+							View RAN Booster on GitHub
+						</a>
+						<a
+							class="ran-btn ran-btn--ghost-on-dark"
+							href={`${FLAGSHIP_BOOSTER.repoUrl}#readme`}
+						>
+							Read README on GitHub
+						</a>
+					</div>
+				</div>
+
+				<div class="ran-hero-spec">
+					<div>
+						<p class="ran-kicker">Specification · {FLAGSHIP_BOOSTER.volume}</p>
+						<h2 class="ran-section-title">{FLAGSHIP_BOOSTER.name}</h2>
+						<p class="ran-lede">
+							Archival summary of custody, verification, and installation boundaries.
+						</p>
+					</div>
+
+					<div class="ran-table-wrap">
+						<table class="ran-table">
+							<thead>
+								<tr>
+									<th scope="col">Boundary</th>
+									<th scope="col">Specification</th>
+								</tr>
+							</thead>
+							<tbody>
+								{boosterSpecs.map((row) => (
+									<tr>
+										<th scope="row">{row.parameter}</th>
+										<td>{row.spec}</td>
+									</tr>
+								))}
+							</tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="ran-section" id="plugins" aria-labelledby="plugins-heading">
+		<div class="ran-container">
+			<p class="ran-kicker">Series 0200 · WordPress.org Plugin Catalogue</p>
+			<h2 class="ran-section-title" id="plugins-heading">
+				Focused open-source WordPress plugins
+			</h2>
+			<p class="ran-lede ran-measure">
+				Single-purpose tools engineered for everyday editorial, block, commerce, and form
+				workflows without unnecessary admin clutter.
+			</p>
+
+			<div class="ran-grid">
+				{SERIES_0200_PLUGINS.map((plugin) => (
+					<article class="ran-volume-card" data-ran-volume={plugin.volume}>
+						<div class="ran-volume-band">
+							<span>{plugin.volume}</span>
+							<span>{plugin.category}</span>
+						</div>
+
+						<div class="ran-volume-body">
+							<h3>{plugin.name}</h3>
+							<p>{plugin.summary}</p>
+							<div class="ran-volume-meta">
+								<span>{plugin.status}</span>
+								<a
+									href={plugin.repoUrl}
+									aria-label={`View ${plugin.name} repository on GitHub`}
+								>
+									GitHub
+								</a>
+							</div>
+						</div>
+					</article>
+				))}
+			</div>
+		</div>
+	</section>
+
+	<section class="ran-section" aria-labelledby="principles-heading">
+		<div class="ran-container">
+			<p class="ran-kicker">Engineering Principles · RAN-DS 1.0</p>
+			<h2 class="ran-section-title" id="principles-heading">
+				Built for site owners who keep control of their stack
+			</h2>
+
+			<div class="ran-grid">
+				{principles.map((item) => (
+					<article class="ran-callout">
+						<h3>{item.title}</h3>
+						<p>{item.detail}</p>
+					</article>
+				))}
+			</div>
+
+			<p class="ran-lede ran-measure" style="margin-top: 1.5rem; margin-bottom: 0;">
+				Follow published updates via the static{' '}
+				<a href="/releases.xml">Releases RSS feed</a>.
+			</p>
+		</div>
+	</section>
+</SiteLayout>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" role="img" aria-label="Rockets Are Nostalgic">
+  <defs>
+    <g id="ran-roundel-light-vehicle">
+      <path d="M19 0H20Q21.3 0 21.3 1.5V19C21.3 21 22.4 21 22.5 23V26C22.7 30 25.9 31 26 35V49C26 52 29.3 72 29.3 76V174.5C29.3 178.5 38.5 182.5 38.5 187.5V189Q38.5 191.5 36 191.5H19Z"/>
+      <path d="M19 0H20Q21.3 0 21.3 1.5V19C21.3 21 22.4 21 22.5 23V26C22.7 30 25.9 31 26 35V49C26 52 29.3 72 29.3 76V174.5C29.3 178.5 38.5 182.5 38.5 187.5V189Q38.5 191.5 36 191.5H19Z" transform="translate(40) scale(-1 1)"/>
+      <path d="M7.9 190.5H15.1C15.1 194.5 16.7 196.5 16.7 199Q16.7 200 15.7 200H7.3Q6.3 200 6.3 199C6.3 196.5 7.9 194.5 7.9 190.5Z"/>
+      <path d="M24.9 190.5H32.1C32.1 194.5 33.7 196.5 33.7 199Q33.7 200 32.7 200H24.3Q23.3 200 23.3 199C23.3 196.5 24.9 194.5 24.9 190.5Z"/>
+    </g>
+    <clipPath id="ran-roundel-light-top">
+      <rect x="0" y="0" width="100" height="58"/>
+    </clipPath>
+    <clipPath id="ran-roundel-light-bottom">
+      <rect x="0" y="58" width="100" height="42"/>
+    </clipPath>
+    <mask id="ran-roundel-light-sky" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="white"/>
+      <g transform="translate(36.4 13) scale(0.68, 0.375)" fill="black">
+        <use href="#ran-roundel-light-vehicle"/>
+      </g>
+    </mask>
+  </defs>
+  <circle cx="50" cy="50" r="44" stroke="#10364e" stroke-width="5.5"/>
+  <circle cx="50" cy="50" r="42" fill="#10364e" clip-path="url(#ran-roundel-light-top)" mask="url(#ran-roundel-light-sky)"/>
+  <g clip-path="url(#ran-roundel-light-bottom)">
+    <g transform="translate(36.4 13) scale(0.68, 0.375)" fill="#10364e">
+      <use href="#ran-roundel-light-vehicle"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,36 @@
+name: Quality
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  node-quality:
+    name: Node Quality
+    uses: RocketsAreNostalgic/.github/.github/workflows/quality-node.yml@42457185a933143db04858f7350a4978cb0a5777
+    with:
+      node-version-file: .node-version
+      pnpm-version: '11.7.0'
+
+  quality:
+    name: quality
+    if: ${{ always() }}
+    needs:
+      - node-quality
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Require Node quality lane
+        env:
+          NODE_QUALITY_RESULT: ${{ needs.node-quality.result }}
+        run: test "$NODE_QUALITY_RESULT" = success

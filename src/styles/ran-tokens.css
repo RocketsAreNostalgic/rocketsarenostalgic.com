@@ -1,0 +1,180 @@
+/*
+ * RAN Design System — CSS Tokens (v1.2.0, Revision D, 2026-12-28)
+ * Master spec: design-system/RAN-DESIGN-SYSTEM.md
+ * Context: rocketsarenostalgic.com, documentation, and Series 0100/0200 reference.
+ * Plugin boundary: Inside WordPress admin plugins, never load webfonts and keep
+ * brand colour overrides scoped inside @media (forced-colors: none).
+ */
+
+:root {
+	/* House paper & editorial inks */
+	--ran-paper-parchment: #f2efe5;
+	--ran-paper-sheet: #f6f5ef;
+	--ran-paper-card: #fff;
+	--ran-ink-primary: #1f1e1b;
+	--ran-ink-muted: #4b4a43;
+	--ran-rule-color: #1f1e1b;
+	--ran-rule-hairline-color: rgb(31 30 27 / 22%);
+
+	/* RCA 110 matte-charcoal readout surface (never neon green) */
+	--ran-readout-surface: #353535;
+	--ran-readout-ink: #f2efe5;
+
+	/* Spot ink only — rules, numerals, markers (3.8:1 on parchment; never body text) */
+	--ran-spot-vermilion: #d9422b;
+
+	/* Series 0100 — RAN Booster (reserved flagship palette) */
+	--ran-0100-01-stock: #10364e;
+	--ran-0100-01-ink: #f2efe5;
+	--ran-0100-01-text: #f6f7f7;
+	--ran-0100-01-muted: #c3c4c7;
+	--ran-0100-01-hover: #243b67;
+	--ran-0100-01-focus: #8cafff;
+	--ran-0100-01-github-primary: #1f2328;
+	--ran-0100-01-github-secondary: #526576;
+
+	/* Series 0100 — Booster Extensions (primary brand ink + #10364e Booster Navy secondary) */
+	--ran-0100-02-primary: #1868db;
+	--ran-0100-02-band-ink: #f2efe5;
+	--ran-0100-03-primary: #428bca;
+	--ran-0100-03-band-ink: #fff;
+	--ran-0100-04-primary: #e24329;
+	--ran-0100-04-band-ink: #fff;
+	--ran-0100-05-primary: #609926;
+	--ran-0100-05-band-ink: #fff;
+
+	/* Series 0200 — WordPress.org free plugins */
+	--ran-0200-01-stock: #c3cdaa;
+	--ran-0200-01-ink: #252a1c;
+	--ran-0200-01-muted: #3b4130;
+	--ran-0200-02-stock: #1b3d8f;
+	--ran-0200-02-ink: #f6f8f0;
+	--ran-0200-03-stock: #4e3c2e;
+	--ran-0200-03-ink: #ffa41f;
+	--ran-0200-04-stock: #e8b1ac;
+	--ran-0200-04-ink: #3b2322;
+	--ran-0200-04-muted: #533735;
+	--ran-0200-04-eyebrow: #7a3e3a;
+	--ran-0200-05-stock: #66abb2;
+	--ran-0200-05-ink: #0b2126;
+	--ran-0200-05-muted: #142f34;
+	--ran-0200-05-eyebrow: #1f6772;
+	--ran-0200-06-stock: #f0d85a;
+	--ran-0200-06-ink: #2a2414;
+	--ran-0200-06-muted: #443c1e;
+	--ran-0200-06-eyebrow: #6e5c00;
+
+	/* Reserved contractor stocks (measured WCAG 2.2 AA pairs) */
+	--ran-stock-photo-slate: #949494;
+	--ran-ink-photo-slate: #1c1c1c;
+	--ran-stock-michoud-cerulean: #69aaca;
+	--ran-ink-michoud-cerulean: #0e2a3a;
+	--ran-stock-rca-umber: #6d5a4a;
+	--ran-ink-rca-umber: #f2efe5;
+	--ran-stock-rca-ochre: #d9932f;
+	--ran-ink-rca-ochre: #2a1c08;
+	--ran-stock-manila: #e5ceab;
+	--ran-ink-manila: #2e2218;
+
+	/* Typography */
+	--ran-font-sans:
+		'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+	--ran-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+	--ran-tracking-display: -0.02em;
+	--ran-tracking-kicker: 0.18em;
+
+	/* Rules & mechanical depth (flat & matte; zero blur) */
+	--ran-rule-heavy: 2.5px;
+	--ran-rule-frame: 1.5px;
+	--ran-rule-hairline: 0.75px;
+	--ran-rule-double-gap: 3px;
+	--ran-shadow-offset: 3px 3px 0 var(--ran-ink-primary);
+
+	/* Shared Admin Shell geometry & Option F2 Compact Footer */
+	--ran-shell-logo-size: 40px;
+	--ran-shell-bg-width: 1200px;
+	--ran-shell-bg-height: 84px;
+	--ran-shell-bg-opacity: 0.08;
+	--ran-shell-nav-indicator: 2px;
+	--ran-shell-band-0200: 82px;
+	--ran-shell-band-booster: 70px;
+	--ran-footer-border: #dcdcde;
+	--ran-footer-brand: #50575e;
+	--ran-footer-brand-hover: #10364e;
+	--ran-footer-brand-hover-bg: rgb(16 54 78 / 5%);
+	--ran-footer-meta: #5c636a;
+	--ran-footer-focus: #2271b1;
+}
+
+/* Volume surface scoping for rocketsarenostalgic.com cards & catalogue rows */
+@media (forced-colors: none) {
+	[data-ran-volume='0100-01'] {
+		--ran-vol-stock: var(--ran-0100-01-stock);
+		--ran-vol-ink: var(--ran-0100-01-ink);
+		--ran-vol-muted: var(--ran-0100-01-muted);
+		--ran-vol-focus: var(--ran-0100-01-focus);
+
+		color-scheme: dark;
+	}
+
+	[data-ran-volume='0200-01'] {
+		--ran-vol-stock: var(--ran-0200-01-stock);
+		--ran-vol-ink: var(--ran-0200-01-ink);
+		--ran-vol-muted: var(--ran-0200-01-muted);
+		--ran-vol-focus: var(--ran-0200-01-ink);
+
+		color-scheme: light;
+	}
+
+	[data-ran-volume='0200-02'] {
+		--ran-vol-stock: var(--ran-0200-02-stock);
+		--ran-vol-ink: var(--ran-0200-02-ink);
+		--ran-vol-focus: var(--ran-0200-02-ink);
+
+		color-scheme: dark;
+	}
+
+	[data-ran-volume='0200-03'] {
+		--ran-vol-stock: var(--ran-0200-03-stock);
+		--ran-vol-ink: var(--ran-0200-03-ink);
+		--ran-vol-focus: var(--ran-0200-03-ink);
+
+		color-scheme: dark;
+	}
+
+	[data-ran-volume='0200-04'] {
+		--ran-vol-stock: var(--ran-0200-04-stock);
+		--ran-vol-ink: var(--ran-0200-04-ink);
+		--ran-vol-muted: var(--ran-0200-04-muted);
+		--ran-vol-eyebrow: var(--ran-0200-04-eyebrow);
+		--ran-vol-focus: var(--ran-0200-04-ink);
+
+		color-scheme: light;
+	}
+
+	[data-ran-volume='0200-05'] {
+		--ran-vol-stock: var(--ran-0200-05-stock);
+		--ran-vol-ink: var(--ran-0200-05-ink);
+		--ran-vol-muted: var(--ran-0200-05-muted);
+		--ran-vol-eyebrow: var(--ran-0200-05-eyebrow);
+		--ran-vol-focus: var(--ran-0200-05-ink);
+
+		color-scheme: light;
+	}
+
+	[data-ran-volume='0200-06'] {
+		--ran-vol-stock: var(--ran-0200-06-stock);
+		--ran-vol-ink: var(--ran-0200-06-ink);
+		--ran-vol-muted: var(--ran-0200-06-muted);
+		--ran-vol-eyebrow: var(--ran-0200-06-eyebrow);
+		--ran-vol-focus: var(--ran-0200-06-ink);
+
+		color-scheme: light;
+	}
+}
+
+@media (forced-colors: active) {
+	:root {
+		--ran-shadow-offset: none;
+	}
+}

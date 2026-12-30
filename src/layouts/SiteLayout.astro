@@ -1,0 +1,102 @@
+---
+import '@fontsource/public-sans/500.css';
+import '@fontsource/public-sans/700.css';
+import '@fontsource/public-sans/800.css';
+import '../styles/ran-tokens.css';
+import '../styles/base.css';
+
+import OrgMark from '../components/OrgMark.astro';
+
+interface Props {
+	title: string;
+	description: string;
+}
+
+const { title, description } = Astro.props;
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? 'https://rocketsarenostalgic.com');
+
+function normalizePath(path: string): string {
+	if (path === '/') {
+		return '/';
+	}
+	return path.endsWith('/') ? path : `${path}/`;
+}
+
+const currentPath = normalizePath(Astro.url.pathname);
+
+const navItems = [
+	{ label: 'Booster', href: '/#booster', match: null },
+	{ label: 'Plugins', href: '/#plugins', match: null },
+	{ label: 'Security', href: '/security/', match: '/security/' },
+	{ label: 'Support', href: '/support/', match: '/support/' },
+	{ label: 'About', href: '/about/', match: '/about/' },
+] as const;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<link rel="canonical" href={canonicalUrl.href} />
+		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+		<link
+			rel="alternate"
+			type="application/rss+xml"
+			title="Rockets Are Nostalgic Releases"
+			href="/releases.xml"
+		/>
+	</head>
+	<body>
+		<a class="ran-skip-link" href="#main-content">
+			Skip to main content
+		</a>
+
+		<header class="ran-header">
+			<div class="ran-container ran-header-inner">
+				<a class="ran-brand-link" href="/">
+					<OrgMark width={74} height={15} />
+					<span>Rockets Are Nostalgic</span>
+				</a>
+
+				<nav class="ran-nav" aria-label="Primary">
+					{navItems.map((item) => (
+						<a
+							href={item.href}
+							aria-current={
+								item.match !== null && currentPath === item.match
+									? 'page'
+									: undefined
+							}
+						>
+							{item.label}
+						</a>
+					))}
+				</nav>
+			</div>
+		</header>
+
+		<main id="main-content">
+			<slot />
+		</main>
+
+		<footer class="ran-footer">
+			<div class="ran-container ran-footer-inner">
+				<div class="ran-footer-brand">
+					<OrgMark width={50} height={10} />
+					<span>Rockets Are Nostalgic</span>
+				</div>
+
+				<div class="ran-footer-links">
+					<a href="/releases.xml">Releases RSS</a>
+					<a href="/security/">Security</a>
+					<a href="/support/">Support</a>
+					<a href="/about/">About</a>
+					<a href="https://github.com/RocketsAreNostalgic">GitHub</a>
+				</div>
+			</div>
+		</footer>
+	</body>
+</html>

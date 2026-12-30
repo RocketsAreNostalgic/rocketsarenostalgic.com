@@ -1,0 +1,58 @@
+{
+  "name": "rocketsarenostalgic-site",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Public website and unified documentation hub for Rockets Are Nostalgic (rocketsarenostalgic.com).",
+  "homepage": "https://rocketsarenostalgic.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/RocketsAreNostalgic/rocketsarenostalgic.com.git"
+  },
+  "bugs": {
+    "url": "https://github.com/RocketsAreNostalgic/rocketsarenostalgic.com/issues"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=24.21.0 <25",
+    "pnpm": ">=11 <12"
+  },
+  "packageManager": "pnpm@11.7.0",
+  "volta": {
+    "node": "24.21.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "typecheck": "astro check && tsc --noEmit",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint:code": "eslint .",
+    "lint:code:fix": "eslint . --fix",
+    "lint:css": "stylelint 'src/**/*.css'",
+    "lint:css:fix": "stylelint 'src/**/*.css' --fix",
+    "test:site": "node --test 'tests/**/*.test.mjs'",
+    "check": "pnpm format:check && pnpm lint:code && pnpm lint:css && pnpm typecheck && pnpm build && pnpm test:site"
+  },
+  "dependencies": {
+    "@astrojs/rss": "4.0.20",
+    "@astrojs/sitemap": "3.7.8",
+    "@fontsource/public-sans": "6.0.1",
+    "astro": "7.5.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@eslint/js": "10.0.1",
+    "eslint": "10.17.0",
+    "eslint-plugin-astro": "3.2.3",
+    "eslint-plugin-jsx-a11y": "6.10.2",
+    "globals": "17.15.1",
+    "prettier": "3.10.3",
+    "prettier-plugin-astro": "1.1.2",
+    "stylelint": "18.3.0",
+    "stylelint-config-standard": "41.1.0",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.79.0"
+  }
+}

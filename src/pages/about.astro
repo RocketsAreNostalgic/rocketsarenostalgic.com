@@ -1,0 +1,97 @@
+---
+import { SHARED_INFRASTRUCTURE } from '../data/catalogue';
+import SiteLayout from '../layouts/SiteLayout.astro';
+---
+
+<SiteLayout
+	title="About — Rockets Are Nostalgic"
+	description="About Rockets Are Nostalgic, shared open-source infrastructure libraries, and site colophon."
+>
+	<section class="ran-section">
+		<div class="ran-container ran-measure">
+			<p class="ran-kicker">Studio Overview</p>
+			<h1 class="ran-display">Rockets Are Nostalgic</h1>
+			<p class="ran-lede">
+				Rockets Are Nostalgic is an independent WordPress engineering studio focused on
+				direct-from-Git deployment tooling and small, disciplined open-source plugins.
+			</p>
+			<p>
+				Every product favors clear boundaries, WordPress Core conventions, static
+				verifiability, and long-term maintainability over heavyweight cloud dependencies.
+				Public source repositories live on{' '}
+				<a href="https://github.com/RocketsAreNostalgic">GitHub</a>.
+			</p>
+		</div>
+	</section>
+
+	<section class="ran-section" aria-labelledby="infrastructure-heading">
+		<div class="ran-container">
+			<p class="ran-kicker">Parent Organization Libraries · Unnumbered</p>
+			<h2 class="ran-section-title" id="infrastructure-heading">
+				Shared Open-Source Infrastructure
+			</h2>
+			<p class="ran-lede ran-measure">
+				These Composer and Node packages support our plugins at build time and runtime. They
+				are developer infrastructure libraries rather than numbered end-user WordPress
+				products.
+			</p>
+
+			<div class="ran-table-wrap">
+				<table class="ran-table">
+					<thead>
+						<tr>
+							<th scope="col">Package</th>
+							<th scope="col">Role</th>
+							<th scope="col">Source</th>
+						</tr>
+					</thead>
+					<tbody>
+						{SHARED_INFRASTRUCTURE.map((library) => (
+							<tr>
+								<th scope="row" class="ran-mono">
+									{library.name}
+								</th>
+								<td>{library.role}</td>
+								<td>
+									<a
+										href={library.repoUrl}
+										aria-label={`View ${library.name} on GitHub`}
+									>
+										GitHub
+									</a>
+								</td>
+							</tr>
+						))}
+					</tbody>
+				</table>
+			</div>
+		</div>
+	</section>
+
+	<section class="ran-section" aria-labelledby="colophon-heading">
+		<div class="ran-container ran-measure">
+			<p class="ran-kicker">Colophon</p>
+			<h2 class="ran-section-title" id="colophon-heading">
+				How this site is built
+			</h2>
+			<div class="ran-callout">
+				<p>
+					<strong>Design system:</strong> <span class="ran-mono">RAN-DS · 1.0</span>{' '}
+					(Regime B daylight Parchment palette, flat hairline rules, and strict WCAG 2.2
+					AA contrast).
+				</p>
+				<p>
+					<strong>Typography:</strong> Self-hosted <em>Public Sans</em> (SIL Open Font
+					License 1.1) with system monospace fallbacks and zero external font CDNs.
+				</p>
+				<p>
+					<strong>Stack:</strong> Static Astro 7 output with zero third-party analytics or
+					tracking scripts. Dedicated product documentation routes (
+					<span class="ran-mono">/docs/booster/</span> and{' '}
+					<span class="ran-mono">/docs/plugins/&lt;slug&gt;/</span>) are reserved for Wave
+					1.
+				</p>
+			</div>
+		</div>
+	</section>
+</SiteLayout>

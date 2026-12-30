@@ -1,0 +1,21 @@
+# Build artifacts
+dist/
+.astro/
+
+# Dependencies
+node_modules/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Generated docs staging workspace (future build-time ingestion)
+.ran-docs-staging/
+
+# Tooling & OS
+.wrangler/
+.DS_Store
+*.log
+npm-debug.log*
+pnpm-debug.log*

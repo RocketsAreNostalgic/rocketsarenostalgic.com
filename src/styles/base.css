@@ -1,0 +1,435 @@
+/*
+ * RAN Design System — Regime B Public Web Base Styles
+ * Owns layout rhythm, typography, two-zone plates, hairline tables,
+ * offset-shadow callouts, forced-colors survival, and print output
+ * for rocketsarenostalgic.com. Imports ran-tokens.css first.
+ */
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	background-color: var(--ran-paper-parchment);
+	color: var(--ran-ink-primary);
+	font-family: var(--ran-font-sans);
+	font-size: 100%;
+	line-height: 1.55;
+	color-scheme: light;
+}
+
+body {
+	margin: 0;
+	min-height: 100dvh;
+	display: flex;
+	flex-direction: column;
+	background-color: var(--ran-paper-parchment);
+	color: var(--ran-ink-primary);
+}
+
+main {
+	flex: 1 0 auto;
+}
+
+img,
+svg {
+	display: block;
+	max-width: 100%;
+}
+
+a {
+	color: var(--ran-0100-01-stock);
+	text-decoration-thickness: 1.5px;
+	text-underline-offset: 0.2em;
+}
+
+a:hover {
+	color: var(--ran-0100-01-hover);
+}
+
+:focus-visible {
+	outline: 2px solid var(--ran-0100-01-stock);
+	outline-offset: 2px;
+}
+
+.ran-skip-link {
+	position: absolute;
+	left: -9999px;
+	top: 0;
+	z-index: 100;
+	padding: 0.65rem 1rem;
+	background-color: var(--ran-0100-01-stock);
+	color: var(--ran-0100-01-ink);
+	font-weight: 700;
+	text-decoration: none;
+}
+
+.ran-skip-link:focus {
+	left: 1rem;
+	top: 1rem;
+}
+
+.ran-container {
+	width: min(100% - 2rem, 70rem);
+	margin-inline: auto;
+}
+
+.ran-measure {
+	max-width: 66ch;
+}
+
+/* Masthead & Navigation */
+.ran-header {
+	background-color: var(--ran-paper-parchment);
+	border-bottom: var(--ran-rule-heavy) solid var(--ran-rule-color);
+}
+
+.ran-header-inner {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem 1.5rem;
+	padding-block: 1rem;
+}
+
+.ran-brand-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.625rem;
+	color: var(--ran-ink-primary);
+	text-decoration: none;
+	font-size: 0.9688rem;
+	font-weight: 800;
+	letter-spacing: 0.075em;
+	text-transform: uppercase;
+	line-height: 1;
+}
+
+.ran-brand-link:hover {
+	color: var(--ran-0100-01-stock);
+}
+
+.ran-nav {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.25rem 1.25rem;
+}
+
+.ran-nav a {
+	color: var(--ran-ink-primary);
+	font-size: 0.9375rem;
+	font-weight: 700;
+	text-decoration: none;
+	padding-block: 0.25rem;
+	border-bottom: 2px solid transparent;
+}
+
+.ran-nav a:hover,
+.ran-nav a[aria-current='page'] {
+	color: var(--ran-0100-01-stock);
+	border-bottom-color: var(--ran-0100-01-stock);
+}
+
+/* Section rhythm & datum strip */
+.ran-section {
+	padding-block: 2.75rem;
+}
+
+.ran-section + .ran-section {
+	border-top: var(--ran-rule-frame) solid var(--ran-rule-hairline-color);
+}
+
+.ran-kicker {
+	margin: 0 0 0.5rem;
+	font-size: 0.75rem;
+	font-weight: 700;
+	letter-spacing: var(--ran-tracking-kicker);
+	text-transform: uppercase;
+	color: var(--ran-ink-muted);
+}
+
+.ran-display {
+	margin: 0 0 1rem;
+	font-size: clamp(1.9rem, 3.8vw, 2.85rem);
+	font-weight: 700;
+	letter-spacing: var(--ran-tracking-display);
+	line-height: 1.12;
+}
+
+.ran-section-title {
+	margin: 0 0 0.75rem;
+	font-size: clamp(1.35rem, 2.3vw, 1.75rem);
+	font-weight: 700;
+	letter-spacing: var(--ran-tracking-display);
+	line-height: 1.2;
+}
+
+.ran-lede {
+	margin: 0 0 1.25rem;
+	font-size: 1.0625rem;
+	color: var(--ran-ink-muted);
+}
+
+/* Two-zone engineering plate (Ch. 04 & Ch. 05) */
+.ran-hero-plate {
+	display: grid;
+	grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+	border: var(--ran-rule-frame) solid var(--ran-rule-color);
+	background-color: var(--ran-paper-card);
+	box-shadow: var(--ran-shadow-offset);
+}
+
+.ran-hero-stock {
+	padding: 2rem;
+	background-color: var(--ran-0100-01-stock);
+	color: var(--ran-0100-01-ink);
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	gap: 1.5rem;
+}
+
+.ran-hero-stock .ran-kicker {
+	color: var(--ran-0100-01-muted);
+}
+
+.ran-hero-stock .ran-lede {
+	color: var(--ran-0100-01-text);
+}
+
+.ran-hero-stock a:focus-visible {
+	outline-color: var(--ran-0100-01-focus);
+}
+
+.ran-hero-spec {
+	padding: 2rem;
+	background-color: var(--ran-paper-sheet);
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	gap: 1.25rem;
+}
+
+.ran-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+	align-items: center;
+}
+
+.ran-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	padding: 0.6rem 1rem;
+	font-size: 0.9375rem;
+	font-weight: 700;
+	text-decoration: none;
+	border: var(--ran-rule-frame) solid var(--ran-rule-color);
+	background-color: var(--ran-paper-parchment);
+	color: var(--ran-ink-primary);
+}
+
+.ran-btn:hover {
+	background-color: var(--ran-paper-card);
+	color: var(--ran-0100-01-stock);
+}
+
+.ran-btn--primary {
+	background-color: var(--ran-0100-01-ink);
+	color: var(--ran-0100-01-stock);
+	border-color: var(--ran-0100-01-ink);
+}
+
+.ran-btn--primary:hover {
+	background-color: var(--ran-paper-card);
+	color: var(--ran-0100-01-stock);
+}
+
+.ran-btn--ghost-on-dark {
+	background-color: transparent;
+	color: var(--ran-0100-01-ink);
+	border-color: var(--ran-0100-01-muted);
+}
+
+.ran-btn--ghost-on-dark:hover {
+	background-color: var(--ran-0100-01-hover);
+	color: var(--ran-0100-01-ink);
+}
+
+/* Volume catalogue cards */
+.ran-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(17.5rem, 1fr));
+	gap: 1.25rem;
+}
+
+.ran-volume-card {
+	display: flex;
+	flex-direction: column;
+	border: var(--ran-rule-frame) solid var(--ran-rule-color);
+	background-color: var(--ran-paper-card);
+}
+
+.ran-volume-band {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem;
+	padding: 0.75rem 1rem;
+	background-color: var(--ran-vol-stock, var(--ran-0100-01-stock));
+	color: var(--ran-vol-ink, var(--ran-0100-01-ink));
+	border-bottom: var(--ran-rule-frame) solid var(--ran-rule-color);
+	font-family: var(--ran-font-mono);
+	font-size: 0.8125rem;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+.ran-volume-body {
+	padding: 1rem 1.125rem 1.25rem;
+	display: flex;
+	flex-direction: column;
+	gap: 0.65rem;
+	flex: 1 0 auto;
+}
+
+.ran-volume-body h3 {
+	margin: 0;
+	font-size: 1.0625rem;
+	line-height: 1.3;
+}
+
+.ran-volume-body p {
+	margin: 0;
+	font-size: 0.9375rem;
+	color: var(--ran-ink-muted);
+	flex: 1 0 auto;
+}
+
+.ran-volume-meta {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: 0.5rem;
+	padding-top: 0.75rem;
+	border-top: var(--ran-rule-hairline) solid var(--ran-rule-hairline-color);
+	font-size: 0.8125rem;
+	font-family: var(--ran-font-mono);
+}
+
+/* Hairline tolerance table */
+.ran-table-wrap {
+	overflow-x: auto;
+}
+
+.ran-table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 0.9375rem;
+	background-color: var(--ran-paper-card);
+	border: var(--ran-rule-frame) solid var(--ran-rule-color);
+}
+
+.ran-table th,
+.ran-table td {
+	padding: 0.65rem 0.85rem;
+	text-align: left;
+	vertical-align: top;
+	border-bottom: var(--ran-rule-hairline) solid var(--ran-rule-hairline-color);
+}
+
+.ran-table thead th {
+	background-color: var(--ran-paper-sheet);
+	font-size: 0.75rem;
+	font-weight: 700;
+	letter-spacing: var(--ran-tracking-kicker);
+	text-transform: uppercase;
+	border-bottom: var(--ran-rule-frame) solid var(--ran-rule-color);
+}
+
+.ran-mono {
+	font-family: var(--ran-font-mono);
+	font-size: 0.875em;
+}
+
+/* Offset-shadow callout (Ch. 05) */
+.ran-callout {
+	padding: 1.125rem 1.25rem;
+	border: var(--ran-rule-frame) solid var(--ran-rule-color);
+	background-color: var(--ran-paper-card);
+	box-shadow: var(--ran-shadow-offset);
+}
+
+.ran-callout h2,
+.ran-callout h3 {
+	margin: 0 0 0.5rem;
+	font-size: 1rem;
+}
+
+.ran-callout p:last-child {
+	margin-bottom: 0;
+}
+
+/* Footer */
+.ran-footer {
+	margin-top: auto;
+	border-top: var(--ran-rule-heavy) solid var(--ran-rule-color);
+	background-color: var(--ran-paper-sheet);
+	padding-block: 1.75rem;
+}
+
+.ran-footer-inner {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem 1.5rem;
+}
+
+.ran-footer-brand {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.6rem;
+	font-size: 0.75rem;
+	font-weight: 800;
+	letter-spacing: 0.09em;
+	text-transform: uppercase;
+	color: var(--ran-ink-primary);
+}
+
+.ran-footer-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem 1.25rem;
+	font-size: 0.875rem;
+}
+
+@media (width <= 48rem) {
+	.ran-hero-plate {
+		grid-template-columns: 1fr;
+	}
+}
+
+@media print {
+	.ran-header,
+	.ran-footer,
+	.ran-skip-link {
+		display: none;
+	}
+
+	body {
+		background-color: #fff;
+		color: #000;
+	}
+
+	.ran-hero-plate,
+	.ran-callout {
+		box-shadow: none;
+	}
+}
